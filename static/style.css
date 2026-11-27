@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0b1120;color:#e2e8f0;font-family:Segoe UI,Arial,sans-serif}
+header{padding:22px 5%;background:#111c30;border-bottom:1px solid #28364b}
+h1{margin:0;color:#60a5fa;font-size:26px}
+h1 span{font-size:13px;color:#94a3b8}
+header small{color:#94a3b8}
+main{max-width:1150px;margin:auto;padding:25px}
+h2{font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+article,.panel{background:#152035;border:1px solid #29384d;border-radius:14px;padding:20px}
+article small{color:#94a3b8}
+strong{display:block;color:#60a5fa;font-size:38px;margin-top:8px}
+#done{color:#34d399}
+#progress{color:#fbbf24}
+.panel{margin-bottom:20px}
+form,.filters{display:grid;gap:12px}
+input,textarea,select{width:100%;padding:12px;background:#0b1120;border:1px solid #334155;border-radius:8px;color:#e2e8f0;font:inherit}
+button{background:#2563eb;color:white;border:0;border-radius:8px;padding:11px 16px;cursor:pointer}
+button:hover{background:#1d4ed8}
+.task{background:#0f172a;padding:16px;border-radius:10px;margin-top:12px;border-left:4px solid #64748b}
+.task.high{border-color:#f87171}
+.task.medium{border-color:#fbbf24}
+.task.low{border-color:#34d399}
+.task h3{margin:0 0 10px}
+.task p{color:#94a3b8;overflow-wrap:anywhere}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions select{width:auto}
+.delete{background:#991b1b}
+footer{text-align:center;color:#64748b;padding:20px}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}main{padding:12px}}
