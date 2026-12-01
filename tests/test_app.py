@@ -38,3 +38,16 @@ def test_not_found(client):
 def test_invalid_priority(client):
     response = client.post("/api/tasks", json={"title":"Test","priority":"invalid"})
     assert response.status_code == 400
+
+@pytest.mark.parametrize("payload", [["title"], "task", 3, None])
+def test_requires_object(client, payload):
+    assert client.post("/api/tasks", json=payload).status_code == 400
+    assert client.patch("/api/tasks/1", json=payload).status_code == 400
+
+
+def test_edit_uses_same_title_rules_as_create(client):
+    title = " " + "X" * 225 + " "
+    task = client.post("/api/tasks", json={"title": title}).json
+    assert client.get("/api/tasks").json[0]["title"] == "X" * 200
+    client.patch(f"/api/tasks/{task['id']}", json={"title": "  Updated  "})
+    assert client.get("/api/tasks").json[0]["title"] == "Updated"
