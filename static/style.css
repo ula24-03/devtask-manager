@@ -28,3 +28,19 @@ button:hover{background:#1d4ed8}
 .delete{background:#991b1b}
 footer{text-align:center;color:#64748b;padding:20px}
 @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}main{padding:12px}}
+
+@media (min-width: 700px) {
+  .filters { grid-template-columns: minmax(16rem, 2fr) 1fr 1fr; }
+}
+.task h3 { overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+.workspace { display: grid; align-items: start; gap: 20px; }
+.workspace > section { min-width: 0; }
+.editor-actions { display: flex; gap: .5rem; }
+#cancel-edit { background: #334155; }
+textarea { min-height: 6rem; resize: vertical; }
+@media (min-width: 900px) {
+  .workspace { grid-template-columns: minmax(230px, 1fr) minmax(0, 2fr); }
+  .filters { grid-template-columns: minmax(9rem, 1.4fr) 1fr 1fr; }
+}

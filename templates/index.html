@@ -22,34 +22,38 @@
 <article><small>Completed</small><strong id="done">0</strong></article>
 </section>
 
-<section class="panel">
-<h2>Create task</h2>
+<div class="workspace">
+<section class="panel task-editor">
+<h2 id="editor-heading">Create task</h2>
 <form id="task-form">
-<input id="title" placeholder="Task title" maxlength="200" required>
-<textarea id="description" placeholder="Description"></textarea>
-<select id="priority">
+<input aria-label="Task title" id="title" placeholder="Task title" maxlength="200" required>
+<textarea aria-label="Description" maxlength="2000" id="description" placeholder="Description"></textarea>
+<select id="priority" aria-label="Task priority">
 <option value="low">Low priority</option>
 <option value="medium" selected>Medium priority</option>
 <option value="high">High priority</option>
 </select>
-<button type="submit">+ Add task</button>
+<div class="editor-actions"><button id="submit-task" type="submit">Add task</button>
+<button id="cancel-edit" type="button" hidden>Cancel</button></div>
 </form>
 </section>
 
 <section class="panel">
 <h2>My Tasks</h2>
 <div class="filters">
-<input id="search" placeholder="Search tasks...">
-<select id="filter">
+<input type="search" id="search" aria-label="Search tasks" placeholder="Search tasks…">
+<select id="filter" aria-label="Task status">
 <option value="all">All tasks</option>
 <option value="pending">Pending</option>
 <option value="progress">In progress</option>
 <option value="done">Completed</option>
 </select>
+<select id="priority-filter" aria-label="Filter by priority"><option value="all">All priorities</option><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option></select>
 </div>
 <p id="message" role="status"></p>
 <div id="tasks"></div>
 </section>
+</div>
 </main>
 <footer>DevTask Manager - Open Source Project</footer>
 <script src="/static/app.js"></script>

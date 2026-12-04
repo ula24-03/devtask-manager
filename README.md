@@ -53,3 +53,11 @@ Local development application. Not intended for public hosting
 without authentication and production security configuration.
 
 Version 1.0.0
+
+## Task filters and validation
+
+Combine search text, status and priority in **My Tasks**. The summary cards count all tasks while filters narrow the list. Creation and editing use the same field rules in `task_fields.py`. Titles are trimmed and stored up to 200 characters. The API returns HTTP 400 for an invalid request body.
+
+Run `python -m pytest -q` to check the SQLite-backed API. Version tags matching `v*` package the tested source in GitHub Actions for download.
+
+Use **Edit** on a task to update its title, description and priority together. **Cancel** discards the form edits.

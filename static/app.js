@@ -1,5 +1,6 @@
 const el = id => document.getElementById(id);
 let tasks = [];
+let editingId = null;
 
 async function api(path, method="GET", data=null){
     const options = {method};
@@ -36,6 +37,7 @@ function render(){
     const filtered = tasks.filter(t=>
         (t.title+" "+t.description).toLowerCase().includes(search)
         && (filter==="all" || t.status===filter)
+        && (el("priority-filter").value==="all" || t.priority===el("priority-filter").value)
     );
 
     if(!filtered.length){
@@ -64,6 +66,7 @@ function render(){
             select.add(new Option(label,value));
         });
 
+        select.setAttribute("aria-label", "Status for " + task.title);
         select.value = task.status;
         select.onchange = ()=>run(async()=>{
             await api("/api/tasks/"+task.id,"PATCH",{status:select.value});
@@ -72,12 +75,16 @@ function render(){
 
         const edit = document.createElement("button");
         edit.textContent = "Edit";
-        edit.onclick = ()=>run(async()=>{
-            const value = prompt("Task title",task.title);
-            if(value===null) return;
-            await api("/api/tasks/"+task.id,"PATCH",{title:value});
-            await load();
-        });
+        edit.onclick = () => {
+            editingId = task.id;
+            el("title").value = task.title;
+            el("description").value = task.description;
+            el("priority").value = task.priority;
+            el("editor-heading").textContent = "Edit task";
+            el("submit-task").textContent = "Save changes";
+            el("cancel-edit").hidden = false;
+            el("title").focus();
+        };
 
         const remove = document.createElement("button");
         remove.className = "delete";
@@ -85,6 +92,7 @@ function render(){
         remove.onclick = ()=>run(async()=>{
             if(!confirm("Delete this task?")) return;
             await api("/api/tasks/"+task.id,"DELETE");
+            if (editingId === task.id) resetEditor();
             await load();
         });
 
@@ -99,19 +107,40 @@ async function load(){
     render();
 }
 
+function resetEditor() {
+    editingId = null;
+    el("task-form").reset();
+    el("editor-heading").textContent = "Create task";
+    el("submit-task").textContent = "Add task";
+    el("cancel-edit").hidden = true;
+}
+el("cancel-edit").onclick = () => {
+    resetEditor();
+    el("title").focus();
+};
 el("task-form").onsubmit = event=>{
     event.preventDefault();
-    run(async()=>{
-        await api("/api/tasks","POST",{
-            title:el("title").value,
-            description:el("description").value,
-            priority:el("priority").value
-        });
-        el("task-form").reset();
-        await load();
+    if (el("submit-task").disabled) return;
+    const path = editingId === null ? "/api/tasks" : "/api/tasks/" + editingId;
+    const method = editingId === null ? "POST" : "PATCH";
+    const payload = {
+        title: el("title").value,
+        description: el("description").value,
+        priority: el("priority").value
+    };
+    el("submit-task").disabled = true;
+    run(async () => {
+        try {
+            await api(path, method, payload);
+            resetEditor();
+            await load();
+        } finally {
+            el("submit-task").disabled = false;
+        }
     });
 };
 
 el("search").oninput = render;
 el("filter").onchange = render;
+el("priority-filter").onchange = render;
 run(load);
